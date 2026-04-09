@@ -1,0 +1,114 @@
+<% layout('/layouts/boilerplate') %>
+
+    <style>
+        #filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            height: 3rem;
+        }
+
+        #filter {
+            text-align: center;
+            margin-right: 2rem;
+        }
+
+        .tax-info {
+            display: none;
+        }
+
+        .Tax-toggle {
+            border: 1px solid #999;
+            border-radius: 1rem;
+            margin-left: 7rem;
+            align-items: center;
+            padding: 0.5rem;
+            position: relative;
+            top: -6px;
+        }
+        
+    </style>
+
+    <body>
+        <div class="head-button-wl-main-page">
+            <h1 class="main-heading-wanderlust">WanderLust</h1>
+            <form action="/listing/new" method="get">
+                <button class="new-listing-button-wl"><i class="fa-solid fa-plus"></i></button>
+            </form>
+        </div>
+
+        <div id="filters">
+            <div id="filter">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-solid fa-mountain-city"></i></div>
+                <p>Moutain City</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-solid fa-volcano"></i></div>
+                <p>Volcano</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-solid fa-snowman"></i></div>
+                <p>Snow City</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-solid fa-person-swimming"></i></div>
+                <p>Pools</p>
+            </div>
+            <div id="filter">
+                <div><i class="fa-brands fa-fort-awesome"></i></div>
+                <p>Castle</p>
+            </div>
+            <div class="Tax-toggle form-check form-switch form-check-reverse">
+                <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                <label class="form-check-label" for="flexSwitchCheckDefault">
+                    Display total after taxes
+                </label>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <% for(let listing of allListings ) { %>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="/listing/<%= listing._id %>">
+                        <div class="card mt-3 overflow-hidden" style="width: 20rem;">
+                            <img src="<%= listing.image.url %>" class="card-img-top overflow-hidden" alt="image">
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="/listing/<%= listing._id %> " class="card-title-atag">
+                                        <%= listing.title %>
+                                    </a></h5>
+                                <p class="card-text"><b>&#8377; <%= listing.price.toLocaleString("en-IN") %>/night</b>
+                                    <i class="tax-info">+ 18% GST</i>
+                                </p>
+                                <a class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <% } %>
+        </div>
+    </body>
+
+    <script>
+        let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+        taxSwitch.addEventListener("click", () => {
+            let taxInfo = document.getElementsByClassName("tax-info");
+            for (info of taxInfo) {
+                if (info.style.display != "inline") {
+                    info.style.display = "inline";
+                } else {
+                    info.style.display = "none"
+                }
+            }
+
+        });
+    </script>

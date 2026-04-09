@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+    .search-input{
+        border: 1px solid black; 
+        border-radius: 25px;
+        padding: 0.5rem 1rem ;
+    }
+    .search-button{
+        background-color: #ff385c;
+        color: white;
+        border: 1px solid white; 
+        border-radius: 25px;
+        padding: 0.5rem 1rem ;
+    }
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/listing"><i class="fa-solid fa-compass"></i></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="/listing">Explore</a>
+                </div>
+                <div class="navbar-nav ms-auto">
+                    <nav class=>
+                        <form class="form-inline">
+                            <input class="search-input" type="search" placeholder="Search Destination" aria-label="Search">
+                            <button class="search-button" type="submit">Search</button>
+                        </form>
+                    </nav>
+                </div>
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="/listing/new">new Listing</a>
+                    <% if(!currUser) { %>
+                        <a class="nav-link" href="/signup"><b>Sign up</b></a>
+                        <a class="nav-link" href="/login"><b>login</b></a>
+                        <% } %>
+                            <% if(currUser) { %>
+                                <a class="nav-link" href="/logout"><b>Logout</b></a>
+                                <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+
+</html>

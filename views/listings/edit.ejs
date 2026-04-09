@@ -1,0 +1,59 @@
+<% layout('/layouts/boilerplate') %>
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2 class="form-header">Edit Listing</h2>
+        <p class="form-subtitle">Update the details for <b><%= listing.title %></b></p>
+        <hr class="form-divider">
+
+        <form action="/listing/<%= listing._id %>?_method=PUT" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" class="wl-input form-control" required>
+                <div class="invalid-feedback">Please Enter Valid title.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="listing[description]" class="wl-input wl-textarea form-control" required><%= listing.description %></textarea>
+                <div class="invalid-feedback">Please Enter Valid Description.</div>
+            </div>
+
+            <div class="previewImage">
+                <p>Preview</p>
+                <br>
+                <img src="<%= OriginalImageUrl %>" alt="preview image">
+            </div>
+
+            <div class="form-group">
+                <label for="image" class="form-label">Image URL</label>
+                <input type="text" id="image" name="listing[image][url]" value="<%= listing.image.url %>" class="wl-input form-control" required>
+                <div class="invalid-feedback">Please Enter Valid Image URL.</div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group flex-1">
+                    <label for="price" class="form-label">Price (₹)</label>
+                    <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" class="wl-input form-control" required>
+                    <div class="invalid-feedback">Please Enter Valid Price.</div>
+                </div>
+                <div class="form-group flex-2">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" value="<%= listing.location %>" class="wl-input form-control" required>
+                    <div class="invalid-feedback">Please Enter Valid Location.</div>
+                </div>
+            </div>
+ 
+            <div class="form-group">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" id="country" name="listing[country]" value="<%= listing.country %>" class="wl-input form-control" required>
+                <div class="invalid-feedback">Please Enter Valid Country.</div>
+            </div>
+
+            <button type="submit" class="wl-submit-btn">Save Changes</button>
+            <div class="text-center mt-3">
+                <a href="/listing/<%= listing._id %>" class="back-link">Cancel and Go Back</a>
+            </div>
+        </form>
+    </div>
+</div>
